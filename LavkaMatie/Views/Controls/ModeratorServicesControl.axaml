@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LavkaMatie.Views.Controls.ModeratorServicesControl">
+
+    <Grid ColumnDefinitions="*,340" Margin="16">
+
+        <!-- Список услуг -->
+        <Grid Grid.Column="0" RowDefinitions="Auto,Auto,*" Margin="0,0,12,0">
+            <TextBlock Grid.Row="0" Text="Управление услугами" FontSize="18"
+                       FontWeight="SemiBold" Margin="0,0,0,8"/>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+                <TextBox x:Name="searchBox" Watermark="Поиск..." Width="200"
+                         TextChanged="onSearchChanged"/>
+                <Button Content="+ Добавить" Click="onAddClick"/>
+                <Button Content="↑↓ А-Я" Click="onSortClick"/>
+            </StackPanel>
+
+            <ScrollViewer Grid.Row="2">
+                <ItemsControl x:Name="servicesList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#CCCCCC" BorderThickness="1"
+                                    CornerRadius="3" Padding="10" Margin="0,0,0,6"
+                                    PointerPressed="onServiceItemClick"
+                                    Tag="{Binding ServiceId}"
+                                    Background="White">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding ServiceName}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding DirectionName}" FontSize="12" Foreground="#666"/>
+                                        <TextBlock Text="{Binding PriceStr}" FontSize="12" Foreground="#2C7BE5"/>
+                                        <TextBlock Text="{Binding UpdatedStr}" FontSize="11" Foreground="#AAA"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="Изменить"
+                                            Tag="{Binding ServiceId}"
+                                            Click="onEditClick"
+                                            VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Форма редактирования/добавления -->
+        <Border Grid.Column="1" BorderBrush="#CCCCCC" BorderThickness="1"
+                CornerRadius="4" Padding="14">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="10">
+                    <TextBlock x:Name="formTitle" Text="Выберите услугу"
+                               FontSize="15" FontWeight="SemiBold"/>
+
+                    <TextBox x:Name="nameBox"     Watermark="Название услуги"/>
+                    <TextBox x:Name="descBox"     Watermark="Описание" AcceptsReturn="True" Height="60"/>
+                    <TextBox x:Name="priceBox"    Watermark="Цена (₽)"/>
+                    <TextBox x:Name="durationBox" Watermark="Длительность (мин)"/>
+
+                    <TextBlock Text="Направление:" FontSize="12"/>
+                    <ComboBox x:Name="directionCombo" HorizontalAlignment="Stretch"
+                              PlaceholderText="— выберите —"/>
+
+                    <TextBlock Text="Коллекции:" FontSize="12"/>
+                    <ListBox x:Name="collectionsBox" SelectionMode="Multiple" Height="80"/>
+
+                    <TextBlock Text="Мастера:" FontSize="13" FontWeight="SemiBold"
+                               Margin="0,4,0,0"/>
+                    <ListBox x:Name="mastersBox" SelectionMode="Multiple" Height="80"/>
+
+                    <TextBlock x:Name="formError" Foreground="Red" FontSize="12"
+                               IsVisible="False" TextWrapping="Wrap"/>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                        <Button Content="Сохранить" Click="onSaveClick"/>
+                        <Button Content="Отмена"    Click="onCancelClick"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+    </Grid>
+</UserControl>

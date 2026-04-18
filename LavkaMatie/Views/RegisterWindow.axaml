@@ -1,0 +1,82 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LavkaMatie.Views.RegisterWindow"
+        Title="Матье — Регистрация"
+        Width="420" Height="480"
+        MinWidth="420" MaxWidth="420"
+        MinHeight="480" MaxHeight="480"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="None"
+        Background="White">
+
+    <Window.Styles>
+        <Style Selector="Button.titleBtn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.titleBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#E0E0E0"/>
+        </Style>
+        <Style Selector="Button.closeBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#E81123"/>
+            <Setter Property="TextElement.Foreground" Value="White"/>
+        </Style>
+    </Window.Styles>
+
+    <Border BorderBrush="#CCCCCC" BorderThickness="1">
+        <Grid RowDefinitions="36,*">
+
+            <Grid Grid.Row="0" Background="#F5F5F5" Height="36"
+                  ColumnDefinitions="*,46,46"
+                  PointerPressed="onTitleBarPointerPressed">
+                <TextBlock Grid.Column="0" Text="Матье — Регистрация"
+                           VerticalAlignment="Center" Margin="12,0,0,0"
+                           FontWeight="SemiBold" FontSize="13"/>
+                <Button Grid.Column="1" Classes="titleBtn"
+                        Click="onMinimizeClick">
+                    <TextBlock Text="—" FontSize="14"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Button>
+                <Button Grid.Column="2" Classes="titleBtn closeBtn"
+                        Click="onCloseClick">
+                    <TextBlock Text="✕" FontSize="12"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Button>
+            </Grid>
+
+            <StackPanel Grid.Row="1" VerticalAlignment="Center"
+                        HorizontalAlignment="Center" Width="320" Spacing="10">
+                <TextBlock Text="Регистрация" FontSize="16" FontWeight="SemiBold"
+                           HorizontalAlignment="Center" Margin="0,0,0,6"/>
+
+                <TextBox x:Name="lastNameBox"   Watermark="Фамилия"/>
+                <TextBox x:Name="firstNameBox"  Watermark="Имя"/>
+                <TextBox x:Name="middleNameBox" Watermark="Отчество (необязательно)"/>
+                <TextBox x:Name="emailBox"      Watermark="Email"/>
+                <TextBox x:Name="phoneBox"      Watermark="Телефон (необязательно)"/>
+                <TextBox x:Name="passwordBox"   Watermark="Пароль" PasswordChar="●"/>
+                <TextBox x:Name="password2Box"  Watermark="Повторите пароль" PasswordChar="●"/>
+
+                <TextBlock x:Name="errorText" Foreground="Red" FontSize="12"
+                           IsVisible="False" TextWrapping="Wrap"/>
+
+                <Button Content="Зарегистрироваться"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Click="onRegisterClick"/>
+                <Button Content="Уже есть аккаунт? Войти"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Click="onBackToLoginClick"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LavkaMatie.Views.Controls.ModeratorQualificationControl">
+
+    <Grid RowDefinitions="Auto,*" Margin="16">
+        <TextBlock Grid.Row="0" Text="Заявки на повышение квалификации"
+                   FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl x:Name="requestsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#CCCCCC" BorderThickness="1"
+                                CornerRadius="3" Padding="12" Margin="0,0,0,8"
+                                Background="White">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0" Spacing="3">
+                                    <TextBlock Text="{Binding MasterName}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding TargetLevel}" FontSize="12" Foreground="#444"/>
+                                    <TextBlock Text="{Binding Comment}"    FontSize="12" Foreground="#666"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding StatusStr}"  FontSize="12" Foreground="#888"/>
+                                    <TextBlock Text="{Binding DateStr}"    FontSize="11" Foreground="#AAA"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Spacing="6"
+                                            VerticalAlignment="Center" Margin="12,0,0,0">
+                                    <Button Content="Одобрить" Tag="{Binding RequestId}"
+                                            Click="onApproveClick"/>
+                                    <Button Content="Отклонить" Tag="{Binding RequestId}"
+                                            Click="onRejectClick"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

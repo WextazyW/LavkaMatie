@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LavkaMatie.Views.Controls.ProfileControl">
+
+    <StackPanel Margin="20" Spacing="16" MaxWidth="400">
+        <TextBlock Text="Мой профиль" FontSize="18" FontWeight="SemiBold"/>
+
+        <StackPanel Spacing="4">
+            <TextBlock x:Name="fullNameText" FontSize="14"/>
+            <TextBlock x:Name="emailText"    FontSize="13" Foreground="#666"/>
+            <TextBlock x:Name="phoneText"    FontSize="13" Foreground="#666"/>
+            <TextBlock x:Name="roleText"     FontSize="13" Foreground="#666"/>
+        </StackPanel>
+
+        <Border BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="16">
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Баланс:" FontSize="14"/>
+                    <TextBlock x:Name="balanceText" FontSize="14" FontWeight="SemiBold"
+                               Foreground="#2C7BE5"/>
+                </StackPanel>
+
+                <TextBlock Text="Пополнить баланс" FontSize="13" FontWeight="SemiBold"
+                           Margin="0,8,0,0"/>
+                <TextBox x:Name="cardBox" Watermark="Номер карты (16 цифр)" MaxLength="16"/>
+                <TextBox x:Name="amountBox" Watermark="Сумма пополнения (₽)"/>
+                <TextBlock x:Name="topupError" Foreground="Red" FontSize="12"
+                           IsVisible="False" TextWrapping="Wrap"/>
+                <Button Content="Пополнить" Click="onTopupClick"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

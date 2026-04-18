@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LavkaMatie.Views.Controls.ReviewControl">
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="16">
+        <TextBlock Grid.Row="0" Text="Отзывы" FontSize="18"
+                   FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1"
+                CornerRadius="4" Padding="14" Margin="0,0,0,12">
+            <StackPanel Spacing="10" MaxWidth="500">
+                <TextBlock Text="Написать отзыв" FontSize="14" FontWeight="SemiBold"/>
+
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <RadioButton x:Name="radioService" Content="На услугу"
+                                 IsChecked="True" GroupName="reviewType"
+                                 Checked="onTypeChanged"/>
+                    <RadioButton x:Name="radioMaster" Content="На мастера"
+                                 GroupName="reviewType" Checked="onTypeChanged"/>
+                </StackPanel>
+
+                <ComboBox x:Name="targetCombo" HorizontalAlignment="Stretch"
+                          PlaceholderText="— выберите —"/>
+
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="Оценка:" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="ratingCombo" Width="80">
+                        <ComboBoxItem Content="1"/>
+                        <ComboBoxItem Content="2"/>
+                        <ComboBoxItem Content="3"/>
+                        <ComboBoxItem Content="4"/>
+                        <ComboBoxItem Content="5" IsSelected="True"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <TextBox x:Name="reviewTextBox" Watermark="Текст отзыва..."
+                         AcceptsReturn="True" Height="80"/>
+
+                <TextBlock x:Name="reviewError" Foreground="Red" FontSize="12"
+                           IsVisible="False" TextWrapping="Wrap"/>
+                <TextBlock x:Name="reviewSuccess" Foreground="Green" FontSize="12"
+                           IsVisible="False"/>
+
+                <Button Content="Отправить отзыв" Click="onSubmitClick"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="2">
+            <ItemsControl x:Name="reviewsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#EEEEEE" BorderThickness="1"
+                                CornerRadius="3" Padding="10" Margin="0,0,0,6">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Target}" FontWeight="SemiBold" FontSize="13"/>
+                                <TextBlock Text="{Binding RatingStr}" FontSize="12" Foreground="#F5A623"/>
+                                <TextBlock Text="{Binding ReviewText}" FontSize="12" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding DateStr}" FontSize="11" Foreground="#AAAAAA"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

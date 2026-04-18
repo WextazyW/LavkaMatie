@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LavkaMatie.Views.Controls.MasterControl">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+        <TextBlock Grid.Row="0" Text="Мои клиенты и услуги"
+                   FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl x:Name="appointmentsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#CCCCCC" BorderThickness="1"
+                                CornerRadius="3" Padding="10" Margin="0,0,0,6"
+                                Background="White">
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="{Binding ServiceName}" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding ClientName}"  FontSize="12" Foreground="#444"/>
+                                <TextBlock Text="{Binding DateStr}"     FontSize="12"/>
+                                <TextBlock Text="{Binding QueueStr}"    FontSize="12" Foreground="#2C7BE5"/>
+                                <TextBlock Text="{Binding StatusStr}"   FontSize="12" Foreground="#888"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Заявка на повышение квалификации -->
+        <Border Grid.Row="2" BorderBrush="#CCCCCC" BorderThickness="1"
+                CornerRadius="4" Padding="14" Margin="0,12,0,0">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Заявка на повышение квалификации"
+                           FontSize="14" FontWeight="SemiBold"/>
+                <TextBlock x:Name="currentLevelText" FontSize="13" Foreground="#444"/>
+
+                <TextBlock Text="Желаемый уровень:" FontSize="12"/>
+                <ComboBox x:Name="levelCombo" HorizontalAlignment="Stretch"
+                          PlaceholderText="— выберите уровень —"/>
+
+                <TextBox x:Name="commentBox" Watermark="Комментарий к заявке..."
+                         AcceptsReturn="True" Height="60"/>
+
+                <TextBlock x:Name="reqError"   Foreground="Red"   FontSize="12" IsVisible="False"/>
+                <TextBlock x:Name="reqSuccess" Foreground="Green" FontSize="12" IsVisible="False"/>
+
+                <Button Content="Отправить заявку" Click="onSubmitRequestClick"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

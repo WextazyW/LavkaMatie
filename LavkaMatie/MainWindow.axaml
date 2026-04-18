@@ -1,0 +1,112 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LavkaMatie.MainWindow"
+        Title="Матье"
+        Width="1100" Height="680"
+        MinWidth="1100" MaxWidth="1100"
+        MinHeight="680" MaxHeight="680"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="None"
+        Background="White">
+
+    <Window.Styles>
+        <Style Selector="Button.titleBtn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.titleBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#E0E0E0"/>
+        </Style>
+        <Style Selector="Button.closeBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#E81123"/>
+            <Setter Property="TextElement.Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button.navBtn">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,3,0,0"/>
+            <Setter Property="Padding" Value="4,6"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Styles>
+
+    <Border BorderBrush="#CCCCCC" BorderThickness="1">
+        <Grid RowDefinitions="36,*">
+
+            <!-- Кастомная шапка -->
+            <Grid Grid.Row="0" Background="#F5F5F5"
+                  ColumnDefinitions="Auto,*,46,46"
+                  PointerPressed="onTitleBarPointerPressed">
+                <TextBlock Grid.Column="0" Text="Матье"
+                           VerticalAlignment="Center" Margin="12,0,0,0"
+                           FontWeight="SemiBold" FontSize="13"/>
+                <TextBlock Grid.Column="1" x:Name="userInfoText"
+                           VerticalAlignment="Center" Margin="12,0,0,0"
+                           FontSize="12" Foreground="#666"/>
+                <Button Grid.Column="2" Classes="titleBtn"
+                        Click="onMinimizeClick">
+                    <TextBlock Text="—" FontSize="14"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Button>
+                <Button Grid.Column="3" Classes="titleBtn closeBtn"
+                        Click="onCloseClick">
+                    <TextBlock Text="✕" FontSize="12"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Button>
+            </Grid>
+
+            <!-- Основной контент -->
+            <Grid Grid.Row="1" ColumnDefinitions="210,*">
+
+                <!-- Левая панель -->
+                <Border Grid.Column="0" BorderBrush="#CCCCCC"
+                        BorderThickness="0,0,1,0" Padding="10">
+                    <Grid RowDefinitions="Auto,*,Auto">
+
+                        <!-- Лого -->
+                        <Border Grid.Row="0" Width="150" Height="95"
+                                BorderBrush="#AAAAAA" BorderThickness="1"
+                                CornerRadius="4" Margin="0,8,0,12"
+                                HorizontalAlignment="Center"
+                                ClipToBounds="True">
+                            <Image x:Name="logoImage" Stretch="Uniform"/>
+                        </Border>
+
+                        <!-- Навигация -->
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="navPanel" Spacing="0"/>
+                        </ScrollViewer>
+
+                        <!-- Выход -->
+                        <Button Grid.Row="2" Content="Выход"
+                                Classes="navBtn" Margin="0,0,0,8"
+                                Click="onLogoutClick"/>
+                    </Grid>
+                </Border>
+
+                <!-- Правая часть -->
+                <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="12,10,12,10">
+
+                    <!-- Вкладки направлений -->
+                    <TabControl Grid.Row="0" x:Name="directionTabs"
+                                SelectionChanged="onDirectionChanged"
+                                Margin="0,0,0,6"/>
+
+                    <!-- Контент -->
+                    <ContentControl Grid.Row="1" x:Name="mainContent"/>
+
+                </Grid>
+
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LavkaMatie.Views.Controls.BookingControl">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+        <TextBlock Grid.Row="0" Text="Запись на услугу" FontSize="18"
+                   FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="10" MaxWidth="500">
+
+                <TextBlock Text="Выберите услугу:" FontSize="13"/>
+                <ComboBox x:Name="serviceCombo" HorizontalAlignment="Stretch"
+                          PlaceholderText="— выберите услугу —"
+                          SelectionChanged="onServiceSelected"/>
+
+                <TextBlock Text="Выберите мастера:" FontSize="13"/>
+                <ComboBox x:Name="masterCombo" HorizontalAlignment="Stretch"
+                          PlaceholderText="— выберите мастера —"
+                          IsEnabled="False"/>
+
+                <TextBlock Text="Дата и время:" FontSize="13"/>
+                <DatePicker x:Name="datePicker" HorizontalAlignment="Stretch"/>
+                <TimePicker x:Name="timePicker" HorizontalAlignment="Stretch"/>
+
+                <TextBlock x:Name="priceInfo" FontSize="13" Foreground="#2C7BE5"/>
+                <TextBlock x:Name="bookError" Foreground="Red" FontSize="12"
+                           IsVisible="False" TextWrapping="Wrap"/>
+                <TextBlock x:Name="bookSuccess" Foreground="Green" FontSize="12"
+                           IsVisible="False" TextWrapping="Wrap"/>
+
+                <Button Content="Записаться" Click="onBookClick"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Мои записи -->
+        <StackPanel Grid.Row="2" Margin="0,16,0,0">
+            <TextBlock Text="Мои записи" FontSize="15" FontWeight="SemiBold"
+                       Margin="0,0,0,8"/>
+            <ScrollViewer MaxHeight="200">
+                <ItemsControl x:Name="myAppointmentsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#CCCCCC" BorderThickness="1"
+                                    CornerRadius="3" Padding="10" Margin="0,0,0,6">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding ServiceName}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding MasterName}" FontSize="12" Foreground="#666"/>
+                                    <TextBlock Text="{Binding DateStr}"    FontSize="12"/>
+                                    <TextBlock Text="{Binding QueueStr}"   FontSize="12" Foreground="#2C7BE5"/>
+                                    <TextBlock Text="{Binding Status}"     FontSize="12" Foreground="#888"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+    </Grid>
+</UserControl>

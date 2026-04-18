@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LavkaMatie.Views.Controls.ServiceCardControl">
+
+    <Border BorderBrush="#CCCCCC" BorderThickness="1"
+            CornerRadius="4" Margin="0,0,0,8" Background="White"
+            Padding="12">
+        <Grid ColumnDefinitions="140,*">
+
+            <!-- Фото -->
+            <Border Grid.Column="0" Width="120" Height="90"
+                    BorderBrush="#AAAAAA" BorderThickness="1"
+                    CornerRadius="3" ClipToBounds="True"
+                    VerticalAlignment="Center">
+                <Panel>
+                    <TextBlock Text="Фото" HorizontalAlignment="Center"
+                               VerticalAlignment="Center" Foreground="#AAAAAA"/>
+                    <Image x:Name="serviceImage" Stretch="UniformToFill"
+                           IsVisible="False"/>
+                </Panel>
+            </Border>
+
+            <!-- Информация -->
+            <StackPanel Grid.Column="1" Margin="12,0,0,0"
+                        VerticalAlignment="Center" Spacing="4">
+                <TextBlock x:Name="nameText" FontSize="14" FontWeight="SemiBold"
+                           TextWrapping="Wrap"/>
+                <TextBlock x:Name="directionText" FontSize="12" Foreground="#666666"/>
+                <TextBlock x:Name="masterText" FontSize="12" Foreground="#444444"
+                           TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,4,0,0">
+                    <TextBlock x:Name="priceText" FontSize="13" FontWeight="SemiBold"
+                               Foreground="#2C7BE5"/>
+                    <TextBlock x:Name="durationText" FontSize="12" Foreground="#888888"/>
+                </StackPanel>
+                <TextBlock x:Name="updatedText" FontSize="11" Foreground="#AAAAAA"/>
+            </StackPanel>
+
+        </Grid>
+    </Border>
+</UserControl>

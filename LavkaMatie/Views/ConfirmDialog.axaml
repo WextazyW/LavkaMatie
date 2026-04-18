@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LavkaMatie.Views.ConfirmDialog"
+        Width="320" Height="150"
+        MinWidth="320" MaxWidth="320"
+        MinHeight="150" MaxHeight="150"
+        WindowStartupLocation="CenterOwner"
+        SystemDecorations="None"
+        Background="White">
+
+    <Window.Styles>
+        <Style Selector="Button.titleBtn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.titleBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#E0E0E0"/>
+        </Style>
+    </Window.Styles>
+
+    <Border BorderBrush="#CCCCCC" BorderThickness="1">
+        <Grid RowDefinitions="36,*,Auto">
+
+            <Grid Grid.Row="0" Background="#F5F5F5" Height="36"
+                  ColumnDefinitions="*"
+                  PointerPressed="onTitleBarPointerPressed">
+                <TextBlock Text="Подтверждение"
+                           VerticalAlignment="Center"
+                           Margin="12,0,0,0"
+                           FontWeight="SemiBold" FontSize="13"/>
+            </Grid>
+
+            <TextBlock Grid.Row="1" x:Name="messageText"
+                       VerticalAlignment="Center" HorizontalAlignment="Center"
+                       TextWrapping="Wrap" Margin="20,0" FontSize="13"/>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal"
+                        HorizontalAlignment="Center" Spacing="12" Margin="0,0,0,14">
+                <Button Content="Да" Width="80" Click="onYesClick"/>
+                <Button Content="Нет" Width="80" Click="onNoClick"/>
+            </StackPanel>
+
+        </Grid>
+    </Border>
+</Window>
